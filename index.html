@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Background elements -->
+        <div class="bg-decoration bg-decoration-1"></div>
+        <div class="bg-decoration bg-decoration-2"></div>
+        <div class="bg-decoration bg-decoration-3"></div>
+
+        <!-- Theme toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <span class="theme-icon">🌙</span>
+        </button>
+
+        <!-- Main login section -->
+        <div class="login-container">
+            <!-- Login form -->
+            <div class="form-container" id="loginForm">
+                <div class="form-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your account</p>
+                </div>
+
+                <form id="loginFormElement" novalidate>
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Enter your email"
+                                required
+                                aria-label="Email address"
+                            >
+                            <span class="input-icon">✉️</span>
+                        </div>
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <!-- Password field -->
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                placeholder="Enter your password"
+                                required
+                                aria-label="Password"
+                            >
+                            <button 
+                                type="button" 
+                                class="toggle-password" 
+                                id="togglePassword"
+                                aria-label="Toggle password visibility"
+                            >
+                                👁️
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                        
+                        <!-- Password strength indicator -->
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bars">
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                                <div class="bar"></div>
+                            </div>
+                            <span class="strength-text" id="strengthText"></span>
+                        </div>
+                    </div>
+
+                    <!-- Remember me and Forgot password -->
+                    <div class="form-footer">
+                        <label class="checkbox-label">
+                            <input 
+                                type="checkbox" 
+                                id="rememberMe" 
+                                name="rememberMe"
+                                aria-label="Remember me"
+                            >
+                            <span class="checkbox-custom"></span>
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password-link" id="forgotPasswordLink">
+                            Forgot password?
+                        </a>
+                    </div>
+
+                    <!-- Login button -->
+                    <button type="submit" class="btn-primary" id="loginBtn">
+                        <span class="btn-text">Sign In</span>
+                        <span class="spinner" id="spinner"></span>
+                    </button>
+                </form>
+
+                <!-- Social login -->
+                <div class="divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social-login">
+                    <button class="social-btn google-btn" aria-label="Sign in with Google">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M20 12a8 8 0 0 1-8 8 8 8 0 0 1-8-8 8 8 0 0 1 8-8 8 8 0 0 1 8 8z"></path>
+                        </svg>
+                        <span class="social-text">Google</span>
+                    </button>
+                    <button class="social-btn github-btn" aria-label="Sign in with GitHub">
+                        <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                        </svg>
+                        <span class="social-text">GitHub</span>
+                    </button>
+                </div>
+
+                <!-- Sign up link -->
+                <div class="signup-section">
+                    <p>Don't have an account? <a href="#" class="signup-link" id="signupLink">Sign up</a></p>
+                </div>
+            </div>
+
+            <!-- Success message -->
+            <div class="success-message" id="successMessage" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h2>Welcome!</h2>
+                <p>You have successfully signed in.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot password modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal" aria-label="Close modal">×</button>
+            <h2>Reset Password</h2>
+            <p>Enter your email address and we'll send you instructions to reset your password.</p>
+            
+            <form id="resetForm" novalidate>
+                <div class="form-group">
+                    <label for="resetEmail">Email Address</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="email" 
+                            id="resetEmail" 
+                            name="resetEmail" 
+                            placeholder="Enter your email"
+                            required
+                            aria-label="Email for password reset"
+                        >
+                        <span class="input-icon">✉️</span>
+                    </div>
+                    <span class="error-message" id="resetEmailError"></span>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span class="btn-text">Send Reset Link</span>
+                </button>
+            </form>
+
+            <div class="modal-success" id="resetSuccess" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h3>Check your email</h3>
+                <p>We've sent password reset instructions to your email address.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal overlay -->
+    <div class="modal-overlay" id="modalOverlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
